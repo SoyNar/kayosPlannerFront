@@ -1,0 +1,31 @@
+<div class="board-col board-col--{{ col().css }}">
+      <div class="board-col-header">
+        <span class="board-col-title">{{ col().title }}</span>
+        <span class="board-count">{{ items().length }}</span>
+      </div>
+
+      <div class="board-col-body"
+           cdkDropList
+           [cdkDropListData]="col().key"
+           (cdkDropListDropped)="dropped.emit($event)">
+
+        @for (task of items(); track task.id) {
+          <app-task-card
+            cdkDrag [cdkDragData]="task"
+            [task]="task"
+            [status]="col().key"
+            (edit)="edit.emit($event)"
+            (delete)="delete.emit($event)" />
+        } @empty {
+          <div class="board-empty">
+            <p>Sin tareas aquí todavía.</p>
+          </div>
+        }
+      </div>
+
+      <div class="board-col-foot">
+        <button type="button" class="board-add" (click)="add.emit()">
+          <i class="bi bi-plus"></i> Agregar tarea
+        </button>
+      </div>
+    </div>

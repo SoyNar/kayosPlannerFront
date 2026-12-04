@@ -1,0 +1,27 @@
+<div class="view-scroll">
+  <div class="task-list">
+    @for (task of tasks(); track task.id) {
+      <article class="task-row" (click)="edit.emit(task)">
+
+        <div class="task-row__date">
+          <span class="task-row__weekday">{{ weekday(task.dueDate) }}</span>
+          <span class="task-row__day">{{ day(task.dueDate) }}</span>
+        </div>
+
+        <div class="task-row__main">
+          <h3 class="task-row__title">{{ task.name }}</h3>
+        </div>
+
+        <span class="task-row__status task-row__status--{{ task.status }}">
+          {{ statusLabel(task.status) }}
+        </span>
+
+        <i class="bi bi-arrow-up-right task-row__arrow" aria-hidden="true"></i>
+      </article>
+    } @empty {
+      <div class="task-empty">
+        <p>No hay tareas que coincidan.</p>
+      </div>
+    }
+  </div>
+</div>

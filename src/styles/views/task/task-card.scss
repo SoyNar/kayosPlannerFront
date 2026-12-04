@@ -1,0 +1,115 @@
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 170px;
+  padding: 16px 18px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  cursor: grab;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  min-width: 0;
+}
+
+.task-card:hover {
+  box-shadow: 0 6px 16px rgba(42, 37, 54, 0.08);
+  transform: translateY(-2px);
+}
+
+.task-card:active { transform: none; box-shadow: none; }
+.task-card.is-dragging { opacity: 0.4; transform: rotate(2deg); }
+
+.task-card--pending  { --status-color: var(--todo); }
+.task-card--progress { --status-color: var(--doing); }
+.task-card--done     { --status-color: var(--lime-soft); }
+
+.task-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 32px;
+}
+
+.task-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--status-color, var(--todo));
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.task-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.task-card--done .task-title {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.task-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.task-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.task-due--today { color: var(--ink); font-weight: 600; }
+.task-due--late  { color: var(--late); font-weight: 600; }
+
+.task-btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.1s;
+}
+
+.task-btn:hover { background: var(--sky); }
+.task-btn:active { transform: scale(0.96); }
+.task-btn--danger { color: var(--muted); }
+.task-btn--danger:hover { background: var(--late-soft); color: var(--late); }
+
+.task-check {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--lime-soft);
+  color: var(--lime);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .task-card { min-height: 150px; }
+  .task-title { font-size: 1.05rem; }
+}

@@ -1,0 +1,332 @@
+.auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 44.5% 55.5%;
+  background-color: var(--sky);
+  color: var(--ink);
+}
+
+/* ===== Panel Izquierdo ===== */
+.auth-brand {
+  background-color: var(--side);
+  padding: 3rem 3.5rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-brand-inner {
+  max-width: 460px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Logo */
+.auth-logo {
+  margin-bottom: 3rem;
+}
+
+.auth-logo-mark {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  line-height: 1;
+}
+
+.auth-logo-text {
+  font-size: 2.15rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.auth-logo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--coral);
+  margin-top: 4px;
+}
+
+.auth-logo-sub {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* Eyebrow reutilizable */
+.auth-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.65rem;
+}
+
+/* Hero izquierdo */
+.auth-hero {
+  margin-bottom: 2.25rem;
+}
+
+.auth-hero h1 {
+  font-size: 2.85rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0 0 1rem;
+}
+
+.auth-subtitle {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Tarjeta blanca: Mi semana */
+.auth-week.card {
+  padding: 1.35rem 1.4rem;
+  border-radius: 18px;
+  border: none;
+  background: var(--paper);
+  margin-bottom: 1.25rem;
+}
+
+.auth-week-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 1rem;
+}
+
+.auth-days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  background-color: var(--sky);
+  padding: 5px;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.auth-day {
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0.6rem 0.25rem;
+  border-radius: 9px;
+}
+
+.auth-day.is-active {
+  background-color: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.auth-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.85rem;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  position: relative;
+}
+
+.auth-block::before {
+  content: "";
+  width: 3px;
+  height: 16px;
+  border-radius: 99px;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.auth-block-name {
+  font-weight: 600;
+  flex: 1;
+}
+
+.auth-block-time {
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* Variantes de color de los bloques */
+.auth-block.is-purple {
+  background-color: var(--todo);
+  color: var(--accent-dark);
+}
+.auth-block.is-purple::before { background-color: var(--accent); }
+
+.auth-block.is-green {
+  background-color: var(--done);
+  color: var(--lime);
+}
+.auth-block.is-green::before { background-color: var(--lime); }
+
+.auth-block.is-coral {
+  background-color: var(--doing);
+  color: var(--doing-ink);
+}
+.auth-block.is-coral::before { background-color: var(--doing-ink); }
+
+/* Tarjeta oscura */
+.auth-quote {
+  background-color: var(--dark);
+  color: #fff;
+  padding: 1.35rem 1.5rem;
+  border-radius: 18px;
+  margin-bottom: 2.25rem;
+}
+
+.auth-quote h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+  color: #fff;
+}
+
+.auth-quote p {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+}
+
+.auth-footer {
+  margin-top: auto;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ===== Panel Derecho: Formulario ===== */
+.auth-form-side {
+  background-color: var(--sky);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 390px;
+}
+
+.auth-form h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 0.35rem;
+}
+
+.auth-form-sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0 0 2rem;
+}
+
+.auth-field {
+  margin-bottom: 1.25rem;
+}
+
+.auth-field .form-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+
+.auth-field .form-control {
+  background-color: var(--paper);
+  height: 46px;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+/* Input de contraseña con el ojito dentro */
+.auth-pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-pass-wrap .form-control {
+  padding-right: 2.75rem;
+}
+
+.auth-eye-btn {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  padding: 4px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 1.05rem;
+}
+
+.auth-eye-btn:hover {
+  color: var(--ink);
+}
+
+.auth-submit {
+  height: 46px;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.auth-links {
+  text-align: center;
+  margin-top: 1.35rem;
+}
+
+.auth-register-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.auth-register-link:hover {
+  text-decoration: underline;
+  color: var(--accent-dark);
+}
+
+.auth-bottom-note {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 2.5rem;
+  margin-bottom: 0;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+  .auth-brand {
+    display: none;
+  }
+}

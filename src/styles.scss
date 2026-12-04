@@ -1,0 +1,19 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+// core (mismo orden que index.html)
+@import "./styles/core/tokens.scss";
+@import "./styles/core/base.scss";
+@import "./styles/core/components.scss";
+
+// layout
+@import "./styles/layout/shell.scss";
+@import "./styles/layout/topbar.scss";
+@import "./styles/layout/page.scss";
+@import "./styles/layout/planner.scss";
+@import "./styles/layout/responsive.scss";
+
+// componentes visuales de Kayos
+@import "./styles/core/aside.scss";
+@import "./styles/core/mascot.scss";
+

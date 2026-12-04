@@ -1,0 +1,23 @@
+<div class="app-shell">
+  <app-sidebar />
+
+  <div class="app-main">
+    <app-topbar />
+
+    <main class="layout">
+      <section class="content">
+        <router-outlet />
+      </section>
+
+      <div class="layout-side">
+  @if (pageHeader.header()?.action; as action) {
+    <div class="layout-action">
+      <app-page-action [action]="action" />
+    </div>
+  }
+
+  <app-kayos-aside [data]="kayosAsideService.data()" />
+</div>
+    </main>
+  </div>
+</div>

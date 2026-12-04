@@ -1,0 +1,106 @@
+:host {
+  display: flex;
+  min-height: 0;
+  height: 100%;
+}
+
+.board-col {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r);
+  padding: 16px;
+}
+
+.board-col--pending  { background: var(--col-pending); }
+.board-col--progress { background: var(--col-progress); }
+.board-col--done     { background: var(--col-done); }
+
+.board-col-header,
+.board-col-foot {
+  flex-shrink: 0;
+}
+
+.board-col-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Zona con scroll interno */
+.board-col-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: none;
+}
+
+.board-col-body::-webkit-scrollbar {
+  display: none;
+}
+
+.board-col-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.board-count {
+  min-width: 28px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.board-col--pending .board-count {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.board-col--progress .board-count {
+  background: var(--doing);
+  color: var(--doing-ink);
+}
+
+.board-col--done .board-count {
+  background: var(--lime-soft);
+  color: var(--lime);
+}
+
+.board-add {
+  border: 0;
+  background: none;
+  font-weight: 600;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.board-col--pending .board-add  { color: var(--accent); }
+.board-col--progress .board-add { color: var(--doing-ink); }
+.board-col--done .board-add     { color: var(--lime); }
+
+.board-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.board-col-count-text {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.board-col--pending .board-col-count-text  { color: var(--accent); }
+.board-col--progress .board-col-count-text { color: var(--doing-ink); }
+.board-col--done .board-col-count-text     { color: var(--lime); }

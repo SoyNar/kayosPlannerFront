@@ -1,0 +1,36 @@
+/* ----- Selector de espacio ----- */
+.sidebar-space {
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+  border: var(--bw) solid var(--line);
+}
+
+.sidebar-space__label {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.sidebar-space__btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sidebar-space__btn i {
+  font-size: 0.75rem;
+  color: var(--muted);
+}

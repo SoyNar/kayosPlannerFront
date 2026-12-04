@@ -1,0 +1,12 @@
+/* =========================================================
+   Layout Kayros: punto de entrada.
+   El orden de los @import importa: responsive.css va al final.
+   ========================================================= */
+
+@import  "../styles/layout/shell.scss";
+@import  "../styles/layout/topbar.scss";
+@import  "../styles/layout/page.scss";
+@import  "../styles/layout/planner.scss";
+@import  "../styles/layout/responsive.scss";
+
+

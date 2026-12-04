@@ -1,0 +1,56 @@
+/* ----- Contenedor ----- */
+.task-modal .modal-dialog {
+  max-width: 560px;
+}
+
+.task-modal .modal-content {
+  padding: 20px 24px 18px;
+  border: 0;
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+
+/* ----- Encabezado ----- */
+.task-modal .modal-header {
+  border: 0;
+  padding: 0;
+  margin-bottom: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.task-modal .modal-eyebrow {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.task-modal .modal-title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.task-modal .btn-close {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  opacity: 1;
+  background-color: var(--paper);
+  background-size: 12px;
+  border: var(--bw) solid var(--line);
+  border-radius: 14px;
+}
+
+.task-modal .btn-close:hover {
+  background-color: var(--sky);
+}
+

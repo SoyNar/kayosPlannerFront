@@ -1,0 +1,116 @@
+<div class="modal-backdrop fade show" (click)="closed.emit()"></div>
+
+<div class="modal d-block" tabindex="-1" role="dialog" aria-modal="true">
+  <div class="modal-dialog modal-dialog-centered task-modal">
+    <div class="modal-content">
+
+      <header class="modal-header">
+        <div>
+          <p class="modal-eyebrow">Mis tareas / {{ task() ? 'Editar tarea' : 'Nueva tarea' }}</p>
+          <h2 class="modal-title">{{ task() ? 'Editar tarea' : 'Nueva tarea' }}</h2>
+        </div>
+        <button type="button" class="btn-close" aria-label="Cerrar" (click)="closed.emit()"></button>
+      </header>
+
+      <div class="kayos-band">
+        <img src="/img/kayos.svg" alt="" />
+        <p>Una cosa a la vez, ¿qué quieres sacar hoy?</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="modal-body">
+
+          <!-- Nombre: título grande, sin borde -->
+          <div class="field">
+            <label for="task-name" class="field__label">Nombre de la tarea</label>
+            <input id="task-name" type="text" class="field__title"
+              placeholder="Escribe un nombre…" formControlName="name"
+              [class.is-invalid]="hasError('name', 'required') || hasError('name', 'minlength')" />
+            @if (hasError('name', 'required')) {
+              <span class="field__error">El nombre es obligatorio.</span>
+            } @else if (hasError('name', 'minlength')) {
+              <span class="field__error">Mínimo 2 caracteres.</span>
+            }
+          </div>
+
+          <!-- Descripción: línea inferior -->
+          <div class="field">
+            <label for="task-desc" class="field__label">Descripción</label>
+            <textarea id="task-desc" rows="2" class="field__text"
+              placeholder="Anota el primer paso…" formControlName="description"></textarea>
+          </div>
+
+          <div class="form-grid">
+            <!-- Columna izquierda: estado y categoría -->
+            <div class="field">
+              <span class="field__label">Estado</span>
+              <div class="pills">
+                @for (s of statuses; track s.value) {
+                  <button type="button" class="pill pill--{{ s.css }}"
+                    [class.is-selected]="form.controls.status.value === s.value"
+                    (click)="pick('status', s.value)">
+                    {{ s.label }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <!-- Columna derecha: fecha en tira de semana -->
+            <div class="field">
+              <span class="field__label">Fecha de entrega</span>
+              <div class="week">
+                <div class="week__head">
+                  <button type="button" class="week__nav" aria-label="Semana anterior" (click)="moveWeek(-1)">‹</button>
+                  <span>{{ weekStart() | date: 'MMMM yyyy' }}</span>
+                  <button type="button" class="week__nav" aria-label="Semana siguiente" (click)="moveWeek(1)">›</button>
+                </div>
+                <div class="week__days">
+                  @for (d of weekDays(); track d.getTime()) {
+                    <button type="button" class="week__day"
+                      [class.is-selected]="form.controls.dueDate.value === toISO(d)"
+                      (click)="pick('dueDate', toISO(d))">
+                      <small>{{ d | date: 'EEEEE' | uppercase }}</small>
+                      <strong>{{ d | date: 'd' }}</strong>
+                    </button>
+                  }
+                </div>
+              </div>
+              @if (hasError('dueDate', 'required')) {
+                <span class="field__error">Selecciona una fecha.</span>
+              }
+            </div>
+          </div>
+
+          <!-- Categoría: chips con punto de color -->
+          <div class="field">
+            <span class="field__label">Categoría</span>
+            <div class="chips">
+              <button type="button" class="chip"
+                [class.is-selected]="form.controls.categoryId.value === null"
+                (click)="pick('categoryId', null)">
+                Sin categoría
+              </button>
+              @for (cat of categories(); track cat.id) {
+                <button type="button" class="chip"
+                  [class.is-selected]="form.controls.categoryId.value === cat.id"
+                  [style.--dot]="cat.color"
+                  (click)="pick('categoryId', cat.id)">
+                  <span class="chip__dot"></span>{{ cat.name }}
+                </button>
+              }
+            </div>
+          </div>
+
+        </div>
+
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-cancel" (click)="closed.emit()">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-submit">
+            {{ task() ? 'Guardar cambios' : 'Crear tarea' }}
+          </button>
+        </footer>
+      </form>
+
+    </div>
+  </div>
+</div>

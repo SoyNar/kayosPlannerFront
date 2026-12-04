@@ -1,0 +1,53 @@
+/* ----- Categorías ----- */
+.sidebar-cats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-cats__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.sidebar-cats__add {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.sidebar-cats__list {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sidebar-cats__list li {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.cat-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid;
+  margin-right: 12px;
+  flex: none;
+}
+
+.cat-dot--trabajo  { border-color: var(--accent); }
+.cat-dot--clases   { border-color: var(--blue); }
+.cat-dot--estudio  { border-color: var(--lime-ring); }
+.cat-dot--personal { border-color: var(--coral); }

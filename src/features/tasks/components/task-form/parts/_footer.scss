@@ -1,0 +1,60 @@
+    .task-modal .week {
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--sky);
+}
+
+.task-modal .week__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  text-transform: capitalize;
+}
+
+.task-modal .week__nav {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.task-modal .week__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.task-modal .week__day {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.task-modal .week__day strong {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.task-modal .week__day small {
+  font-size: 11px;
+}
+
+.task-modal .week__day.is-selected {
+  background: var(--accent);
+}
+
+.task-modal .week__day.is-selected strong,
+.task-modal .week__day.is-selected small {
+  color: var(--paper);
+}

@@ -1,0 +1,319 @@
+/* =========================================================
+   TODAY: Vista "Hoy, a tu ritmo." (usa tokens de base.css)
+   Diseño plano: sin hover que mueva o sombree tarjetas.
+   Medidas tomadas de la captura de Figma a 1440 px.
+   ========================================================= */
+
+/* ---------- Columna principal ---------- */
+.today-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.today-main > .today-hero,
+.today-main > .today-dark-banner {
+  flex: none;
+}
+
+/* Zona que se desplaza sola (el overflow se activa en escritorio, al final del archivo) */
+.today-scroll-area {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* Edge/IE antiguos */
+}
+
+.today-scroll-area::-webkit-scrollbar {
+  display: none;              /* Chrome, Safari, Edge */
+}
+
+.today-scroll-area > * {
+  flex: none;
+}
+
+/* ---------- Banner lila superior ---------- */
+.today-hero {
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+}
+
+.today-hero__eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.today-hero__title {
+  margin: 0 0 12px;
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.today-hero__sub {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ---------- Tarjeta grande de tarea de hoy ---------- */
+.today-focus-card {
+  padding: 24px;
+  background: var(--paper);
+  border: var(--bw) solid var(--line);
+  border-radius: 20px;
+}
+
+.today-focus-card__top {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.today-focus-pill {
+  display: inline-flex;
+  align-items: center;
+  min-width: 130px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.today-focus-pill--todo  { background: var(--todo);  color: var(--accent); }
+.today-focus-pill--doing { background: var(--doing); color: var(--doing-ink); }
+.today-focus-pill--done  { background: var(--done);  color: var(--lime); }
+
+.today-focus-card__title {
+  margin: 0 0 12px;
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.today-focus-card.is-done .today-focus-card__title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.today-focus-card__meta {
+  margin: 0 0 24px;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.today-focus-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.today-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.today-detail-link:hover {
+  text-decoration: underline;
+}
+
+/* Botón de completar: discreto, a la derecha de "Ver detalle" */
+.today-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.today-toggle-btn:hover {
+  color: var(--accent);
+}
+
+.today-focus-card.is-done .today-toggle-btn {
+  color: var(--lime);
+}
+
+/* ---------- Sección "Lo que viene" ---------- */
+.today-upcoming-section {
+  margin-top: 32px; /* 24 del gap + 32 = 56 entre la tarjeta y el título */
+}
+
+.today-upcoming-section:empty {
+  display: none;
+}
+
+.today-section-title {
+  margin: 0 0 14px;
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.today-upcoming-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  background: var(--paper);
+  border: var(--bw) solid var(--line);
+  border-radius: 16px;
+}
+
+.today-upcoming-card__title {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.today-upcoming-card__meta {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.today-upcoming-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 165px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.today-upcoming-pill--todo  { background: var(--accent-soft); color: var(--accent); }
+.today-upcoming-pill--doing { background: var(--doing);       color: var(--doing-ink); }
+.today-upcoming-pill--done  { background: var(--done);        color: var(--lime); }
+
+/* ---------- Banner oscuro inferior ---------- */
+.today-dark-banner {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--dark);
+  color: var(--paper);
+}
+
+.today-dark-banner__title {
+  margin: 0 0 8px;
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+
+.today-dark-banner__sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 576px) {
+  .today-upcoming-card {
+    flex-wrap: wrap;
+  }
+
+  .today-upcoming-pill {
+    width: auto;
+    padding: 0 14px;
+    margin-left: auto;
+  }
+}
+
+/* ---------- Página fija en escritorio: solo la lista de tareas hace scroll ---------- */
+.today-scroll-area > .d-none + .today-upcoming-section {
+  margin-top: 0;
+}
+
+@media (min-width: 992px) {
+  /* El viewport no se desplaza */
+  .app-shell:has(.today-view) {
+    height: 100vh;
+    overflow: hidden;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .app-shell:has(.today-view) .app-main {
+    min-height: 0;
+  }
+
+  .app-shell:has(.today-view) .content {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .today-view {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .today-view .page-header {
+    flex: none;
+  }
+
+  .today-view .planner-grid {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .today-view .planner-main {
+    min-height: 0;
+  }
+
+  // .today-view .planner-aside {
+  //   min-height: 0;
+  //   overflow-y: auto;
+  // }
+
+  /* Única zona con scroll */
+  .today-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+  }
+}

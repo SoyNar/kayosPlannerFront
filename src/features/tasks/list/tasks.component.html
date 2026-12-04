@@ -1,0 +1,107 @@
+<div class="planner-view planner-view--fixed">
+  
+
+  <!-- <pre style="background:#fff;padding:8px;font-size:12px">
+view: {{ state.view() }}
+tasks: {{ state.tasks().length }}
+visibleTask: {{ state.visibleTask().length }}
+espacio activo: {{ stateSpace.activeSpaceId() }}
+</pre> -->
+
+  <app-page-header
+  eyebrow="MENOS PENDIENTES, MÁS CALMA"
+  title="Mis tareas"
+  subtitle="Todo lo que tienes entre manos, en un solo lugar"
+  />
+
+  <div class="planner-grid">
+    <section class="planner-main">
+
+      <!-- Barra: vista, contador, búsqueda, filtros, orden -->
+       <app-task-filters/>
+      
+
+      <!-- Tablero -->
+      @if (state.view() === 'board') {
+        <!-- <div class="board" cdkDropListGroup>
+          @for (col of columns; track col.key) {
+            <div class="board-col board-col--{{ col.css }}">
+              <div class="board-col-header">
+                <span class="board-col-title">{{ col.title }}</span>
+                <span class="board-count">{{ countFor(col.key) }}</span>
+              </div>
+
+              <div class="board-col-body"
+                cdkDropList
+                [cdkDropListData]="col.key"
+                (cdkDropListDropped)="onDrop($event)">
+
+                @for (task of tasksFor(col.key); track task.id) {
+                    <app-task-card
+                    cdkDrag [cdkDragData]="task"
+                    [task]="task"
+                    [status]="col.key"
+                    (edit)="openEdit($event)"
+                    (delete)="remove($event)" />
+                } @empty {
+                  <div class="board-empty">
+                    <p>Sin tareas aquí todavía.</p>
+                  </div>
+                }
+              </div>
+
+              <div class="board-col-foot">
+                <button type="button" class="board-add" (click)="openNew()">
+                  <i class="bi bi-plus"></i> Agregar tarea
+                </button>
+              </div>
+            </div>
+          }
+        </div> -->
+         
+        
+        <app-tasks-board
+          [tasks]="state.visibleTask()"
+          (dropped)="onDrop($event)"
+          (edit)="openEdit($event)"
+          (delete)="remove($event)"
+          (add)="openNew()"
+          />
+
+      } @else {
+        <!-- Lista -->
+        <!-- <div class="view-scroll d-flex flex-column gap-3">
+          @for (task of state.visibleTask(); track task.id) {
+            <article class="task-card">
+              <h3 class="task-card__title">{{ task.name }}</h3>
+              <span class="task-badge">{{ task.dueDate }}</span>
+              <button type="button" class="task-btn" (click)="openEdit(task)">
+                <i class="bi bi-pencil"></i>
+              </button>
+            </article>
+          } @empty {
+            <div class="board-empty"><p>No hay tareas que coincidan.</p></div>
+          }
+        </div> -->
+
+        <app-tasks-list
+        [tasks]="state.visibleTask()"
+          (edit)="openEdit($event)"
+        
+        />
+      }
+    </section>
+  </div>
+
+  @if (formOpen()) {
+    <app-task-form [task]="editing()" (saved)="onSaved()"
+     (closed)="formOpen.set(false)" />
+  }
+
+  <app-progress-card
+  [done]="completedCount()"
+  [total]="totalCount()"
+  >
+
+  </app-progress-card>
+</div>

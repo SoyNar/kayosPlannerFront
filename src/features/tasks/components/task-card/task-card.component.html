@@ -1,0 +1,30 @@
+<article class="task-card" [class]="'task-card task-card--' + cssFor()"
+  (click)="edit.emit(task())">
+
+  <header class="task-card__top">
+    <span class="task-tag">
+      @if (status() === 'completed') {
+        <i class="bi bi-check2"></i>
+      }
+      {{ status() === 'completed' ? 'Completada' : 'Tarea' }}
+    </span>
+  </header>
+
+  <h3 class="task-card__title">{{ task().name }}</h3>
+
+  @if (task().description) {
+    <p class="task-card__desc">{{ task().description }}</p>
+  }
+
+  <footer class="task-card__foot">
+    <span class="task-date">
+      <i class="bi bi-clock"></i>
+      {{ task().dueDate | date: 'd MMM yyyy' }}
+    </span>
+
+    <button type="button" class="task-btn task-btn--danger" aria-label="Eliminar"
+      (click)="$event.stopPropagation(); delete.emit(task())">
+      <i class="bi bi-trash"></i>
+    </button>
+  </footer>
+</article>

@@ -1,0 +1,20 @@
+.task-modal .kayos-band {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: var(--todo);
+}
+
+.task-modal .kayos-band img {
+  width: 36px;
+  height: 36px;
+}
+
+.task-modal .kayos-band p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}

@@ -1,0 +1,76 @@
+/* ----- Cuerpo ----- */
+.task-modal .modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 0 0;
+}
+
+.task-modal .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.task-modal .field__label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ----- Título grande sin caja ----- */
+.task-modal .field__title {
+  width: 100%;
+  padding: 4px 0 6px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink);
+  outline: none;
+}
+
+.task-modal .field__title::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.task-modal .field__title:focus {
+  border-bottom-color: var(--accent);
+}
+
+/* ----- Descripción ----- */
+.task-modal .field__text {
+  width: 100%;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  font-size: 14px;
+  color: var(--ink);
+  resize: none;
+  outline: none;
+}
+
+.task-modal .field__text:focus {
+  border-bottom-color: var(--accent);
+}
+
+.task-modal .field__error {
+  font-size: 12.5px;
+  color: var(--late);
+}
+
+/* ----- Columnas: estado y fecha ----- */
+.task-modal .form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 575.98px) {
+  .task-modal .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

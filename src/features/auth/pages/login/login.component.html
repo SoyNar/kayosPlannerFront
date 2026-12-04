@@ -1,0 +1,115 @@
+<main class="auth">
+  <!-- Panel izquierdo: marca -->
+  <section class="auth-brand">
+    <div class="auth-brand-inner">
+      <header class="auth-logo">
+        <div class="auth-logo-mark">
+          <span class="auth-logo-text">kayros</span>
+          <span class="auth-logo-dot" aria-hidden="true"></span>
+        </div>
+        <span class="auth-logo-sub">TU TIEMPO, A TU RITMO</span>
+      </header>
+
+      <div class="auth-hero">
+        <p class="auth-eyebrow">UN DÍA A LA VEZ</p>
+        <h1>Menos caos.<br>Más tú.</h1>
+        <p class="auth-subtitle">Tus tareas, tus horarios y un poco de espacio para ti.<br>Todo en un mismo lugar.</p>
+      </div>
+
+      <!-- Tarjeta blanca: Mi semana -->
+      <div class="auth-week card">
+        <p class="auth-eyebrow">MI SEMANA</p>
+        <h3 class="auth-week-title">Haz espacio para lo que importa.</h3>
+
+        <div class="auth-days">
+          <span class="auth-day">LUN 23</span>
+          <span class="auth-day">MAR 24</span>
+          <span class="auth-day is-active">MIÉ 25</span>
+          <span class="auth-day">JUE 26</span>
+          <span class="auth-day">VIE 27</span>
+        </div>
+
+        <div class="auth-blocks">
+          <div class="auth-block is-purple">
+            <span class="auth-block-name">Trabajo</span>
+            <span class="auth-block-time">09:00 – 12:00</span>
+          </div>
+          <div class="auth-block is-green">
+            <span class="auth-block-name">Estudiar para el parcial</span>
+            <span class="auth-block-time">14:00 – 16:00</span>
+          </div>
+          <div class="auth-block is-coral">
+            <span class="auth-block-name">Tiempo para ti</span>
+            <span class="auth-block-time">17:00 – 18:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta oscura -->
+      <div class="auth-quote">
+        <h3>Un paso a la vez.</h3>
+        <p>No tienes que hacerlo todo hoy.<br>Kayros te acompaña a encontrar tu ritmo.</p>
+      </div>
+
+      <footer class="auth-footer">Organiza. Enfócate. Avanza.</footer>
+    </div>
+  </section>
+
+  <!-- Panel derecho: formulario -->
+  <section class="auth-form-side">
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <p class="auth-eyebrow">TU ESPACIO PERSONAL</p>
+      <h2>Qué bueno verte.</h2>
+      <p class="auth-form-sub">Vuelve a tu día, sin prisa.</p>
+
+      <div class="auth-field">
+        <label for="email" class="form-label">Correo electrónico</label>
+        <input
+          id="email"
+          type="email"
+          class="form-control"
+          placeholder="tu.correo@ejemplo.com"
+          formControlName="email"
+        >
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <small class="text-danger">Ingresa un correo válido.</small>
+        }
+      </div>
+
+      <div class="auth-field">
+        <label for="password" class="form-label">Contraseña</label>
+        <div class="auth-pass-wrap">
+          <input
+            id="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            class="form-control"
+            formControlName="password"
+          >
+          <button
+            type="button"
+            class="auth-eye-btn"
+            aria-label="Mostrar u ocultar contraseña"
+            (click)="showPassword.set(!showPassword())"
+          >
+            <i [class]="showPassword() ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+          </button>
+        </div>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <small class="text-danger">La contraseña es obligatoria.</small>
+        }
+      </div>
+
+      @if (errorMessage()) {
+        <p class="text-danger small mb-3" role="alert">{{ errorMessage() }}</p>
+      }
+
+      <button type="submit" class="btn btn-primary w-100 auth-submit">Iniciar sesión</button>
+
+      <div class="auth-links">
+        <a routerLink="/auth/register" class="auth-register-link">¿Aún no tienes cuenta? Regístrate</a>
+      </div>
+
+      <p class="auth-bottom-note">Un día a la vez. Kayros está contigo.</p>
+    </form>
+  </section>
+</main>

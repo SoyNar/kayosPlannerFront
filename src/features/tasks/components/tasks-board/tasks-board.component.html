@@ -1,0 +1,11 @@
+<div class="board" cdkDropListGroup>
+      @for (col of columns; track col.key) {
+        <app-tasks-board-column
+          [col]="col"
+          [tasks]="tasks()"
+          (dropped)="dropped.emit($event)"
+          (edit)="edit.emit($event)"
+          (delete)="delete.emit($event)"
+          (add)="add.emit()" />
+      }
+    </div>

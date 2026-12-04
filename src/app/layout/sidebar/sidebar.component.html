@@ -1,0 +1,35 @@
+<aside class="sidebar">
+
+  <!-- Marca Kayros -->
+  <div class="sidebar-brand">
+    <div class="sidebar-logo">
+      kayros
+      <span class="sidebar-logo__dot"></span>
+    </div>
+    <small class="sidebar-logo__sub">TU TIEMPO, A TU RITMO</small>
+  </div>
+
+  <!-- Selector de espacio: AQUÍ va el bloque nuevo -->
+      <app-space-selector/>
+
+
+
+
+  <!-- Navegación -->
+  <app-sidebar-nav/>
+
+  <!-- Categorías -->
+  <app-sidebar-categories/>
+
+  <!-- Tarjeta promocional -->
+  <app-sidebar-promo/>
+
+  <!-- Footer -->
+  <app-sidebar-footer/>
+
+  <app-new-space-dialog
+    [open]="newSpaceOpen()"
+    (closed)="newSpaceOpen.set(false)"
+    (created)="onCreateSpace($event)" />
+
+</aside>

@@ -1,0 +1,46 @@
+/* ----- Marca Kayros ----- */
+.sidebar-brand {
+  padding: 0 4px;
+}
+
+.sidebar-logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-head);
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.sidebar-logo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -9px;
+  width: 58%;
+  height: 8px;
+  border-bottom: 3px solid var(--accent-light);
+  border-radius: 0 0 50% 50%;
+}
+
+.sidebar-logo__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--coral);
+  display: inline-block;
+  margin-top: 2px;
+}
+
+.sidebar-logo__sub {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--muted);
+}

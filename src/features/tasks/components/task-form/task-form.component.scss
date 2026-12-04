@@ -1,0 +1,32 @@
+@use "./parts/base";
+@use "./parts/chips";
+@use "./parts/fields";
+@use "./parts/footer";
+@use "./parts/index";
+@use "./parts/pills";
+@use "./parts/week";
+@use "./parts/kayos";
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pill--pending  { background: var(--todo);      color: var(--accent); }
+.pill--progress { background: var(--doing);     color: var(--doing-ink); }
+.pill--done     { background: var(--lime-soft); color: var(--lime); }
+
+.pill.is-selected {
+  border-color: currentColor;
+}
