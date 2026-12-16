@@ -15,15 +15,20 @@ import { ScheduleBlockActions } from '../../services/schedule-block-actions.serv
 import { categoryTotals } from '../../utils/schedule-totals';
 import { anchorNear } from '../../utils/popover-position';
 import { PageHeaderService } from '../../../../app/services/page-header.service';
+import { ScheduleDragService } from '../../services/schedule-drag.service';
+import { WeekHintComponent } from '../../../../app/shared/week-hint/week-hint/week-hint.component';
 
 @Component({
   selector: 'app-schedule',
   standalone: true,
-  imports: [ScheduleBlockFormComponent, DecimalPipe],
+  imports: [ScheduleBlockFormComponent, DecimalPipe, WeekHintComponent],
   templateUrl: './schedule.component.html',
   styleUrl: './schedule.component.scss'
 })
 export class ScheduleComponent {
+
+  //servicios
+
   private spaces = inject(SpaceStateService);
   private store = inject(BlockScheduleStore);
   private stateCategories = inject(CategoryState);
@@ -33,6 +38,7 @@ export class ScheduleComponent {
   private draftStore = inject(ScheduleDraftStore);
   private pageHeader = inject(PageHeaderService);
   layout = inject(LayoutStateService);
+  readonly drag = inject(ScheduleDragService);
   
   readonly pendingTasks = signal(3);
 
@@ -107,15 +113,17 @@ export class ScheduleComponent {
     this.actions.openNew(todayIdx, '09:00', anchor);
   }
 
-  onSlotClick(event: MouseEvent, dayIndex: number) {
-    if ((event.target as HTMLElement).closest('.block, .ghost, .popover')) return;
-    const col = event.currentTarget as HTMLElement;
-    const startTime = this.geo.timeFromY(event.clientY - col.getBoundingClientRect().top);
-    this.actions.openNew(dayIndex, startTime, this.anchorFor(event));
-  }
+onSlotClick(event: MouseEvent, dayIndex: number) {
+  if (this.drag.didDrag()) return;
+  if ((event.target as HTMLElement).closest('.block, .ghost, .popover')) return;
+  const col = event.currentTarget as HTMLElement;
+  const startTime = this.geo.timeFromY(event.clientY - col.getBoundingClientRect().top);
+  this.actions.openNew(dayIndex, startTime, this.anchorFor(event));
+}
 
   onBlockClick(event: MouseEvent, b: ScheduleBlockDTO, dayIndex: number) {
     event.stopPropagation();
+    if(this.drag.didDrag()) return;
     this.actions.openExisting(b, dayIndex, this.anchorFor(event));
   }
 

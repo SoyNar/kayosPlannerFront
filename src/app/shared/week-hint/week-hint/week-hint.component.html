@@ -1,0 +1,18 @@
+<aside class="week-hint">
+  <div class="week-hint__content">
+    @if(mascotSrc()){
+      <img class="week-hint__mascot" [src]="mascotSrc()" [alt]="mascotAlt()">
+    }
+  <div class="week-hint__text">
+    <strong>{{ heading() }}</strong>
+    <span>{{ message() }}</span>
+  </div>
+  </div>
+
+  @if (actionLabel()) {
+    <button type="button" class="week-hint__btn" (click)="action.emit()">
+      {{ actionLabel() }}
+    </button>
+  }
+  
+</aside>

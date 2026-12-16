@@ -155,6 +155,8 @@ $colors: (
 .block,
 .ghost {
   position: absolute;
+  cursor: grab;
+  touch-action: none;
   left: 8px;
   right: 8px;
   padding: 7px 10px;
@@ -176,6 +178,14 @@ $colors: (
   }
 }
 
+.block--drag {
+  opacity: .85;
+  box-shadow: 0 6px 16px rgba(45, 36, 59, .18);
+  z-index: 3;
+  pointer-events: none;
+  cursor: grabbing;
+}
+
 /* Bloques bajos: título y hora en una línea */
 .block--short {
   flex-direction: row;
@@ -192,7 +202,6 @@ $colors: (
 }
 
 .block {
-  cursor: pointer;
   user-select: none;
 
   @each $name, $pair in $colors {
@@ -219,37 +228,3 @@ $colors: (
   filter: drop-shadow(0 8px 24px rgba(45, 36, 59, .14));
 }
 
-/* ===== Franja inferior ===== */
-.week-hint {
-  margin-top: 14px;
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-radius: 16px;
-  background: var(--accent-soft);
-
-  strong {
-    display: block;
-    font-size: .95rem;
-    color: var(--ink);
-  }
-
-  span {
-    font-size: .85rem;
-    color: var(--muted);
-  }
-
-  &__btn {
-    padding: 8px 14px;
-    border: none;
-    border-radius: 12px;
-    background: var(--paper);
-    color: var(--accent);
-    font-weight: 600;
-    font-size: .85rem;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-}

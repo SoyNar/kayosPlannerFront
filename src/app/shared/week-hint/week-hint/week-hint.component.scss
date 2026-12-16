@@ -1,0 +1,52 @@
+/* ===== Franja inferior ===== */
+.week-hint {
+  margin-top: 14px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+
+  strong {
+    display: block;
+    font-size: .95rem;
+    color: var(--ink);
+  }
+
+  span {
+    font-size: .85rem;
+    color: var(--muted);
+  }
+
+  &__btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: .85rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+}
+
+
+.week-hint__content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.week-hint__mascot {
+  width: 56px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.week-hint__text {
+  display: flex;
+  flex-direction: column;
+}

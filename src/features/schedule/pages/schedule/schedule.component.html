@@ -40,19 +40,33 @@
                [class.is-weekend]="col.weekend"
                (click)="onSlotClick($event, i)">
 
-            @for (b of col.blocks; track b.id) {
-              @if (b.id !== draft()?.id) {
-                <article class="block"
-                         [class.block--short]="b.height < 36"
-                         [attr.data-color]="b.category.color"
-                         [style.top.px]="b.top"
-                         [style.height.px]="b.height"
-                         (click)="onBlockClick($event, b, i)">
-                  <strong>{{ b.title }}</strong>
-                  <span>{{ b.startTime }}–{{ b.endTime }}</span>
-                </article>
-              }
-            }
+        @for (b of col.blocks; track b.id) {
+  @if (b.id !== draft()?.id && b.id !== drag.preview()?.blockId) {
+    <article class="block"
+             [class.block--short]="b.height < 36"
+             [attr.data-color]="b.category.color"
+             [style.top.px]="b.top"
+             [style.height.px]="b.height"
+             (pointerdown)="drag.start($event, b, i)"
+             (click)="onBlockClick($event, b, i)">
+      <strong>{{ b.title }}</strong>
+      <span>{{ b.startTime }}–{{ b.endTime }}</span>
+    </article>
+  }
+}
+
+@if (drag.preview(); as p) {
+  @if (p.dayIndex === i) {
+    <article class="block block--drag"
+             [class.block--short]="p.height < 36"
+             [attr.data-color]="p.color"
+             [style.top.px]="p.top"
+             [style.height.px]="p.height">
+      <strong>{{ p.title }}</strong>
+      <span>{{ p.startTime }}–{{ p.endTime }}</span>
+    </article>
+  }
+}
 
             @if (draft(); as d) {
               @if (d.dayIndex === i) {
@@ -70,14 +84,18 @@
       </div>
     </div>
   </section>
-
+<!-- 
   <aside class="week-hint">
     <div>
       <strong>Tu semana, sin enredos.</strong>
       <span>{{ pendingTasks() }} tareas en tu tablero</span>
     </div>
     <button type="button" class="week-hint__btn">Ver alerta de ejemplo ↗</button>
-  </aside>
+  </aside> -->
+
+  <app-week-hint
+  [message]="pendingTasks() + ' Tareas de tu tablero'"
+  />
 
   @if (draft(); as d) {
     <div class="popover" [style.left.px]="anchor().x" [style.top.px]="anchor().y">

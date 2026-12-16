@@ -8,3 +8,15 @@ export interface DragState {
   pointerDy: number;      // desplazamiento vertical en px desde el inicio
   top: number;            // posición vertical propuesta en px
 }
+
+
+export interface DragPreview {
+  blockId: number;
+  title: string;
+  color: string;
+  dayIndex: number;
+  startTime: string;
+  endTime: string;
+  top: number;
+  height: number;
+}
