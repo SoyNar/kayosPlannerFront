@@ -42,62 +42,78 @@
 
           <div class="form-grid">
             <!-- Columna izquierda: estado y categoría -->
-            <div class="field">
-              <span class="field__label">Estado</span>
-              <div class="pills">
-                @for (s of statuses; track s.value) {
-                  <button type="button" class="pill pill--{{ s.css }}"
-                    [class.is-selected]="form.controls.status.value === s.value"
-                    (click)="pick('status', s.value)">
-                    {{ s.label }}
-                  </button>
-                }
-              </div>
-            </div>
-
-            <!-- Columna derecha: fecha en tira de semana -->
-            <div class="field">
-              <span class="field__label">Fecha de entrega</span>
-              <div class="week">
-                <div class="week__head">
-                  <button type="button" class="week__nav" aria-label="Semana anterior" (click)="moveWeek(-1)">‹</button>
-                  <span>{{ weekStart() | date: 'MMMM yyyy' }}</span>
-                  <button type="button" class="week__nav" aria-label="Semana siguiente" (click)="moveWeek(1)">›</button>
-                </div>
-                <div class="week__days">
-                  @for (d of weekDays(); track d.getTime()) {
-                    <button type="button" class="week__day"
-                      [class.is-selected]="form.controls.dueDate.value === toISO(d)"
-                      (click)="pick('dueDate', toISO(d))">
-                      <small>{{ d | date: 'EEEEE' | uppercase }}</small>
-                      <strong>{{ d | date: 'd' }}</strong>
+            <div class="d-flex flex-column gap-3">
+              <div class="field">
+                <span class="field__label">Estado</span>
+                <div class="pills">
+                  @for (s of statuses; track s.value) {
+                    <button type="button" class="pill pill--{{ s.css }}"
+                      [class.is-selected]="form.controls.status.value === s.value"
+                      (click)="pick('status', s.value)">
+                      {{ s.label }}
                     </button>
                   }
                 </div>
               </div>
-              @if (hasError('dueDate', 'required')) {
-                <span class="field__error">Selecciona una fecha.</span>
-              }
-            </div>
-          </div>
 
-          <!-- Categoría: chips con punto de color -->
-          <div class="field">
-            <span class="field__label">Categoría</span>
-            <div class="chips">
-              <button type="button" class="chip"
-                [class.is-selected]="form.controls.categoryId.value === null"
-                (click)="pick('categoryId', null)">
-                Sin categoría
-              </button>
-              @for (cat of categories(); track cat.id) {
-                <button type="button" class="chip"
-                  [class.is-selected]="form.controls.categoryId.value === cat.id"
-                  [style.--dot]="cat.color"
-                  (click)="pick('categoryId', cat.id)">
-                  <span class="chip__dot"></span>{{ cat.name }}
-                </button>
-              }
+              <div class="field">
+                <span class="field__label">Categoría</span>
+                <div class="chips">
+                  <button type="button" class="chip"
+                    [class.is-selected]="form.controls.categoryId.value === null"
+                    (click)="pick('categoryId', null)">
+                    Sin categoría
+                  </button>
+                  @for (cat of categories(); track cat.id) {
+                    <button type="button" class="chip"
+                      [class.is-selected]="form.controls.categoryId.value === cat.id"
+                      [style.--dot]="cat.color"
+                      (click)="pick('categoryId', cat.id)">
+                      <span class="chip__dot"></span>{{ cat.name }}
+                    </button>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna derecha: fecha y prioridad apiladas -->
+            <div class="d-flex flex-column gap-3">
+              <div class="field">
+                <span class="field__label">Fecha de entrega</span>
+                <div class="week">
+                  <div class="week__head">
+                    <button type="button" class="week__nav" aria-label="Semana anterior" (click)="moveWeek(-1)">‹</button>
+                    <span>{{ weekStart() | date: 'MMMM yyyy' }}</span>
+                    <button type="button" class="week__nav" aria-label="Semana siguiente" (click)="moveWeek(1)">›</button>
+                  </div>
+                  <div class="week__days">
+                    @for (d of weekDays(); track d.getTime()) {
+                      <button type="button" class="week__day"
+                        [class.is-selected]="form.controls.dueDate.value === toISO(d)"
+                        (click)="pick('dueDate', toISO(d))">
+                        <small>{{ d | date: 'EEEEE' | uppercase }}</small>
+                        <strong>{{ d | date: 'd' }}</strong>
+                      </button>
+                    }
+                  </div>
+                </div>
+                @if (hasError('dueDate', 'required')) {
+                  <span class="field__error">Selecciona una fecha.</span>
+                }
+              </div>
+
+              <div class="field">
+                <span class="field__label">Prioridad</span>
+                <div class="pills">
+                  @for (p of priorities; track p.value) {
+                    <button type="button" class="pill pill--{{ p.css }}"
+                      [class.is-selected]="form.controls.priority.value === p.value"
+                      (click)="pick('priority', p.value)">
+                      {{ p.label }}
+                    </button>
+                  }
+                </div>
+              </div>
             </div>
           </div>
 

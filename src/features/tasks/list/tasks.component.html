@@ -94,7 +94,9 @@ espacio activo: {{ stateSpace.activeSpaceId() }}
   </div>
 
   @if (formOpen()) {
-    <app-task-form [task]="editing()" (saved)="onSaved()"
+    <app-task-form [task]="editing()" 
+    [categories]="categories()"
+    (saved)="onSaved($event)"
      (closed)="formOpen.set(false)" />
   }
 

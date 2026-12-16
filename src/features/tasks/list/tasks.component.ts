@@ -15,6 +15,8 @@ import { TasksBoardColumnComponent } from '../components/tasks-board-column/task
 import { PAGE_HEADER } from '../const/task-page';
 import { TasksListComponent } from '../components/tasks-list/tasks-list.component';
 import { TasksBoardComponent } from '../components/tasks-board/tasks-board.component';
+import { CategoryState } from '../../categories/state/category-state.service';
+import { TaskFormPayload } from '../models/task-form.model';
 
   @Component({
     selector: 'app-tasks',
@@ -29,14 +31,17 @@ import { TasksBoardComponent } from '../components/tasks-board/tasks-board.compo
 
 
 
-    private api = inject(TaskService);
-    private destroyRef = inject(DestroyRef);
+      private api = inject(TaskService);
+      private destroyRef = inject(DestroyRef);
       private pageHeader = inject(PageHeaderService);
+
        stateSpace = inject(SpaceStateService);
+       categorieState = inject(CategoryState);
       state = inject(TaskStateService)
 
       totalCount = computed(() => this.state.tasks().length);
       completedCount = computed(() => this.state.tasks().filter(t => t.status === 'completed').length);
+      categories = this.categorieState.categories;
 
     constructor() {
       this.destroyRef.onDestroy(() => this.moves.forEach(s => s.unsubscribe()));
@@ -102,10 +107,21 @@ import { TasksBoardComponent } from '../components/tasks-board/tasks-board.compo
       this.formOpen.set(true);
     }
 
-    onSaved() {
+onSaved(payload: TaskFormPayload) {
+  const spaceId = this.stateSpace.activeSpaceId();
+  if (spaceId === null) {
+    console.error('No hay espacio activo');
+    return;
+  }
+
+  this.api.create({ ...payload, spaceId }).subscribe({
+    next: (task: Task) => {
+      this.state.add(task);
       this.formOpen.set(false);
-      this.refresh();
-    }
+    },
+    error: err => console.error('Error al crear la tarea:', err)
+  });
+}
 
     onDrop(event: CdkDragDrop<TaskStatus, TaskStatus, Task>) {
       if (event.previousContainer === event.container) return;
@@ -119,20 +135,16 @@ import { TasksBoardComponent } from '../components/tasks-board/tasks-board.compo
       this.moves.get(id)?.unsubscribe();
 
       // 1. Mueve la tarjeta al instante
-      this.state.tasks.update(list =>
-        list.map(t => (t.id === id ? { ...t, status: newStatus } : t))
-      );
+        this.state.patch(id, { status: newStatus });
 
       // 2. Guarda en segundo plano
-      const sub = this.api.move(original, newStatus).subscribe({
-        next: updated =>
-          this.state.tasks.update(list => list.map(t => (t.id === id ? updated : t))),
-        // 3. Si falla, revierte solo esa tarjeta
-        error: err => {
-          console.error('Error al mover la tarea:', err);
-          this.state.tasks.update(list => list.map(t => (t.id === id ? original : t)));
-        }
-      });
+   const sub = this.api.move(original, newStatus).subscribe({
+      next: updated => this.state.update(updated),
+      error: err => {
+        console.error('Error al mover la tarea:', err);
+        this.state.update(original);
+      }
+    });
 
       this.moves.set(id, sub);
     }

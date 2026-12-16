@@ -81,6 +81,7 @@ export class SpaceSelectorComponent {
 
   select(id: SpaceResponse['id']) {
     this.spaceState.selectedSpace(id);
+    console.log("espacio seleccionado", )
     this.open.set(false);
   }
 

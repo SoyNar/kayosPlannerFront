@@ -1,1 +1,26 @@
-<p>category-list works!</p>
+<section class="sidebar-cats">
+      <div class="sidebar-cats__head">
+        <span class="sidebar-nav-title">CATEGORÍAS</span>
+        <button class="sidebar-cats__add" type="button" aria-label="Agregar categoría" (click)="openModal()">
+          <i class="bi bi-plus-lg"></i>
+        </button>
+      </div>
+
+      <ul class="sidebar-cats__list">
+        @for (category of categories(); track category.id) {
+         <li>
+            <button type="button" class="sidebar-cats__item" (click)="openEdit(category)">
+                <span class="cat-dot cat-dot--{{ category.color }}"></span>
+                {{ category.name }}
+            </button>
+            </li>
+        }
+      </ul>
+    </section>
+
+    @if(showCategoryForm()){
+    <app-category-form
+    [category]="selected()"
+    (closed)="showCategoryForm.set(false)"
+    (saved)="onCategorySaved($event)"
+    />}

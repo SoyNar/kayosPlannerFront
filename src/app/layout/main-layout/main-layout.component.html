@@ -4,20 +4,22 @@
   <div class="app-main">
     <app-topbar />
 
-    <main class="layout">
-      <section class="content">
-        <router-outlet />
-      </section>
+ <main class="layout" [class.layout--no-aside]="!asideVisible()">
+  <section class="content">
+    <router-outlet />
+  </section>
 
-      <div class="layout-side">
-  @if (pageHeader.header()?.action; as action) {
-    <div class="layout-action">
-      <app-page-action [action]="action" />
+  @if (asideVisible()) {
+    <div class="layout-side">
+      @if (pageHeader.header()?.action; as action) {
+        <div class="layout-action">
+          <app-page-action [action]="action" />
+        </div>
+      }
+
+      <app-kayos-aside [data]="kayosAsideService.data()" />
     </div>
   }
-
-  <app-kayos-aside [data]="kayosAsideService.data()" />
-</div>
-    </main>
+</main>
   </div>
 </div>

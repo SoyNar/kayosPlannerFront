@@ -20,6 +20,12 @@ export class TaskFormComponent {
   saved = output<TaskFormPayload>();
   closed = output<void>();
 
+  readonly priorities: { value: TaskyosPriority; label: string; css: string }[] = [
+  { value: 'LOW', label: 'Baja', css: 'low' },
+  { value: 'NORMAL', label: 'Normal', css: 'normal' },
+  { value: 'HIGTH', label: 'Alta', css: 'high' }
+];
+
   readonly statuses: { value: TaskStatus; label: string; css: string }[] = [
     { value: 'pending', label: 'Pendiente', css: 'pending' },
     { value: 'in-progress', label: 'En progreso', css: 'progress' },
@@ -77,13 +83,13 @@ export class TaskFormComponent {
     return !!(control && control.touched && control.hasError(error));
   }
 
-  pick<K extends 'status' | 'categoryId' | 'dueDate'>(
-    control: K,
-    value: (typeof this.form.controls)[K]['value']
-  ) {
-    this.form.controls[control].setValue(value as never);
-    this.form.controls[control].markAsTouched();
-  }
+pick<K extends 'status' | 'categoryId' | 'dueDate' | 'priority'>(
+  control: K,
+  value: (typeof this.form.controls)[K]['value']
+) {
+  this.form.controls[control].setValue(value as never);
+  this.form.controls[control].markAsTouched();
+}
 
   moveWeek(delta: number) {
     const d = new Date(this.weekStart());

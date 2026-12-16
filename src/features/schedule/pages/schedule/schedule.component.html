@@ -1,0 +1,91 @@
+<div class="cal-wrap">
+  <section class="week">
+    <header class="week__head">
+      <div>
+        <h2 class="week__month">{{ monthLabel() }}</h2>
+        <p class="week__range">{{ rangeLabel() }} · Semana {{ weekNumber() }}</p>
+      </div>
+
+      <div class="week__chips">
+        @for (t of totals(); track t.name) {
+          <span class="chip" [attr.data-color]="t.color">
+            {{ t.name }} · {{ t.hours | number: '1.0-1' }} h
+          </span>
+        }
+        <span class="week__tz">Hora local · 24 h</span>
+      </div>
+    </header>
+
+    <div class="cal">
+      <div class="cal__days">
+        <div class="cal__corner">Hora</div>
+        @for (d of days(); track d.label) {
+          <div class="cal__day" [class.is-today]="d.isToday">
+            <span>{{ d.label }}</span>
+            <strong>{{ d.num }}@if (d.isToday) { · Hoy }</strong>
+          </div>
+        }
+      </div>
+
+      <div class="cal__body">
+        <div class="cal__hours">
+          @for (h of hours; track h) {
+            <span>{{ h }}</span>
+          }
+        </div>
+
+        @for (col of columns(); track col.label; let i = $index) {
+          <div class="cal__col"
+               [class.is-today]="col.isToday"
+               [class.is-weekend]="col.weekend"
+               (click)="onSlotClick($event, i)">
+
+            @for (b of col.blocks; track b.id) {
+              @if (b.id !== draft()?.id) {
+                <article class="block"
+                         [class.block--short]="b.height < 36"
+                         [attr.data-color]="b.category.color"
+                         [style.top.px]="b.top"
+                         [style.height.px]="b.height"
+                         (click)="onBlockClick($event, b, i)">
+                  <strong>{{ b.title }}</strong>
+                  <span>{{ b.startTime }}–{{ b.endTime }}</span>
+                </article>
+              }
+            }
+
+            @if (draft(); as d) {
+              @if (d.dayIndex === i) {
+                <div class="ghost"
+                     [class.block--short]="ghostHeight() < 36"
+                     [style.top.px]="ghostTop()"
+                     [style.height.px]="ghostHeight()">
+                  <strong>{{ d.title || 'Nuevo bloque' }}</strong>
+                  <span>{{ d.startTime }}–{{ d.endTime }}</span>
+                </div>
+              }
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <aside class="week-hint">
+    <div>
+      <strong>Tu semana, sin enredos.</strong>
+      <span>{{ pendingTasks() }} tareas en tu tablero</span>
+    </div>
+    <button type="button" class="week-hint__btn">Ver alerta de ejemplo ↗</button>
+  </aside>
+
+  @if (draft(); as d) {
+    <div class="popover" [style.left.px]="anchor().x" [style.top.px]="anchor().y">
+      <app-schedule-block-form
+      [categories]="categories()"
+        (draftChange)="onDraftChange($event)"
+        (saved)="closeDraft()"
+        (cancelled)="closeDraft()" />
+    </div>
+  }
+</div>

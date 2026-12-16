@@ -10,3 +10,9 @@ export const PAGE_HEADER = (onNewTask: () => void): PageHeader => ({
     run: onNewTask,
   },
 });
+
+export const PRIORITIES = [
+  {value: 'low',label:'Baja',css:'low'},
+  {value: 'medium',label:'Media',css:'medium'},
+  {value: 'high',label:'Alta',css:'high'},
+]

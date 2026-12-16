@@ -33,3 +33,13 @@
 .board-col-body::-webkit-scrollbar {
   display: none;
 }
+
+@media (min-width: 992px) {
+  .planner-grid.aside-hidden {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .planner-grid.aside-hidden .planner-aside {
+    display: none;
+  }
+}

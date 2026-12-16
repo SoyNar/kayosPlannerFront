@@ -1,1 +1,70 @@
-<p>category-form works!</p>
+<div class="modal-backdrop fade show" (click)="closed.emit()"></div>
+
+<div class="modal d-block" tabindex="-1" role="dialog" aria-modal="true">
+  <div class="modal-dialog modal-dialog-centered cat-modal">
+    <div class="modal-content">
+
+      <header class="modal-header">
+        <div>
+          <p class="modal-eyebrow">Categorías</p>
+          <h2 class="modal-title">{{ category() ? 'Editar categoría' : 'Nueva categoría' }}</h2>
+        </div>
+        <button type="button" class="btn-close" aria-label="Cerrar" (click)="closed.emit()"></button>
+      </header>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="modal-body">
+
+          <p class="cat-form__hint">Dale un nombre y un color para reconocerla de un vistazo.</p>
+
+          <div class="cat-form__row">
+            <div class="field">
+              <label for="cat-name" class="field__label">Nombre de la categoría</label>
+              <input id="cat-name" type="text" class="field__title"
+                placeholder="Ej. Universidad" formControlName="name"
+                [class.is-invalid]="hasError('required') || hasError('minlength')" />
+              @if (hasError('required')) {
+                <span class="field__error">El nombre es obligatorio.</span>
+              } @else if (hasError('minlength')) {
+                <span class="field__error">Mínimo 2 caracteres.</span>
+              }
+            </div>
+
+            <div class="field">
+              <span class="field__label">Color</span>
+              <div class="swatches">
+                @for (c of colors; track c.value) {
+                  <button type="button" class="swatch"
+                    [class.is-selected]="selectedColor() === c.value"
+                    [attr.aria-label]="c.label"
+                    (click)="pickColor(c.value)">
+                    <span class="swatch__circle swatch__circle--{{ c.value }}">
+                      @if (selectedColor() === c.value) { <span class="swatch__check">✓</span> }
+                    </span>
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="cat-preview">
+            <span class="cat-preview__chip cat-preview__chip--{{ selectedColor() }}">
+              <span class="cat-dot cat-dot--{{ selectedColor() }}"></span>{{ previewName() }}
+            </span>
+          </div>
+
+        </div>
+
+        <footer class="modal-footer cat-footer">
+          <div class="cat-footer__actions">
+            <button type="button" class="btn btn-cancel" (click)="closed.emit()">Cancelar</button>
+            <button type="submit" class="btn btn-primary btn-submit">
+              {{ category() ? 'Guardar cambios' : 'Crear categoría' }}
+            </button>
+          </div>
+        </footer>
+      </form>
+
+    </div>
+  </div>
+</div>

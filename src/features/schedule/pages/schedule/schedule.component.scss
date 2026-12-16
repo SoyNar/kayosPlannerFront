@@ -1,0 +1,255 @@
+$colors: (
+  "purple": (var(--cat-purple-soft), var(--accent-dark)),
+  "blue":   (var(--cat-blue-soft),   color-mix(in srgb, var(--cat-blue) 65%, black)),
+  "lime":   (var(--cat-lime-soft),   var(--lime)),
+  "coral":  (var(--cat-coral-soft),  var(--doing-ink)),
+  "gray":   (color-mix(in srgb, var(--cat-gray) 14%, white), var(--muted))
+);
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  --hour-h: 42px;
+  --hours-w: 70px;
+}
+
+.cal-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ===== Cabecera de la semana ===== */
+.week {
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  &__month {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  &__range {
+    margin: 2px 0 0;
+    font-size: .85rem;
+    color: var(--muted);
+  }
+
+  &__chips {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__tz {
+    margin-left: 6px;
+    font-size: .8rem;
+    color: var(--muted);
+  }
+}
+
+.chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+
+  @each $name, $pair in $colors {
+    &[data-color='#{$name}'] {
+      background: nth($pair, 1);
+      color: nth($pair, 2);
+    }
+  }
+}
+
+/* ===== Tarjeta del calendario ===== */
+.cal {
+  background: var(--paper);
+  border: var(--bw) solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+
+  &__days,
+  &__body {
+    display: grid;
+    grid-template-columns: var(--hours-w) repeat(7, minmax(0, 1fr));
+  }
+
+  &__days {
+    border-bottom: var(--bw) solid var(--line);
+  }
+
+  &__corner,
+  &__day {
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    font-size: .8rem;
+    color: var(--muted);
+
+    strong {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+  }
+
+  &__day.is-today {
+    background: var(--accent-soft);
+
+    span,
+    strong {
+      color: var(--accent);
+    }
+  }
+
+  &__body {
+    padding-top: 8px;
+  }
+
+  &__hours {
+    span {
+      display: block;
+      height: var(--hour-h);
+      transform: translateY(-8px);
+      text-align: center;
+      font-size: .75rem;
+      color: var(--muted);
+    }
+  }
+
+  &__col {
+    position: relative;
+    height: calc(var(--hour-h) * 12);
+    border-left: var(--bw) solid transparent;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      var(--line) 0 1px,
+      transparent 1px var(--hour-h)
+    );
+
+    &.is-weekend {
+      background-color: rgba(var(--accent-rgb), .025);
+    }
+
+    &.is-today {
+      background-color: rgba(var(--accent-rgb), .06);
+    }
+  }
+}
+
+/* ===== Bloques ===== */
+.block,
+.ghost {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+
+  strong {
+    font-size: .8rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  span {
+    font-size: .7rem;
+    opacity: .8;
+  }
+}
+
+/* Bloques bajos: título y hora en una línea */
+.block--short {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  white-space: nowrap;
+
+  strong,
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.block {
+  cursor: pointer;
+  user-select: none;
+
+  @each $name, $pair in $colors {
+    &[data-color='#{$name}'] {
+      background: nth($pair, 1);
+      color: nth($pair, 2);
+    }
+  }
+}
+
+.ghost {
+  z-index: 2;
+  pointer-events: none;
+  border: 1.5px dashed var(--accent);
+  background: rgba(var(--accent-rgb), .08);
+  color: var(--accent-dark);
+}
+
+/* ===== Popover del formulario ===== */
+.popover {
+  position: fixed;
+  width: 340px;
+  z-index: 1000;
+  filter: drop-shadow(0 8px 24px rgba(45, 36, 59, .14));
+}
+
+/* ===== Franja inferior ===== */
+.week-hint {
+  margin-top: 14px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+
+  strong {
+    display: block;
+    font-size: .95rem;
+    color: var(--ink);
+  }
+
+  span {
+    font-size: .85rem;
+    color: var(--muted);
+  }
+
+  &__btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: .85rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+}

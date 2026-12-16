@@ -53,6 +53,19 @@
   --bs-body-font-family: var(--font-head);
   --bs-border-color: var(--line);
   --bs-border-radius: 12px;
+
+    /* Colores de categoría (claves que devuelve el back) */
+  --cat-purple: var(--accent);       /* #7245D6 */
+  --cat-blue:   var(--blue);         /* #5B9BD5 */
+  --cat-lime:   var(--lime-ring);    /* #B9D35B */
+  --cat-coral:  var(--coral);        /* #F69776 */
+  --cat-gray:   var(--muted);        /* #766D82 */
+
+    /* Fondos suaves de categoría (swatches y vista previa) */
+  --cat-purple-soft: var(--accent-soft);   /* #EEE6FA */
+  --cat-blue-soft:   #E3EFFB;
+  --cat-lime-soft:   var(--lime-soft);     /* #DCEFA5 */
+  --cat-coral-soft:  var(--doing);         /* #FAEDE4 */
 }
 
 .btn-primary {

@@ -1,7 +1,9 @@
+import { CategoryColorKey } from "./color-category"
+
 export interface Category {
     id:number,
     name:string
-    color: string,
+    color: CategoryColorKey,
 
 }
 

@@ -15,7 +15,6 @@ export class SpaceStateService {
 
     space = signal<SpaceResponse[]>([]);
     activeSpaceId = signal<number | null>(null);
-    categories = signal<Category[]>([]);
     activateSpace = computed(() => this.space().find( s => s.id === this.activeSpaceId())?? null);
 
     init(){
@@ -24,7 +23,6 @@ export class SpaceStateService {
             if(!this.activeSpaceId() && list.length > 0){
             this.activeSpaceId.set(list[0]?.id ?? null)}
         })
-        this.categoryApi.getAll().subscribe(cats => this.categories.set(cats))
     }
 
     selectedSpace(id:number){

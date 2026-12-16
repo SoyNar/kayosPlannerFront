@@ -15,3 +15,5 @@ export interface BoardColumn {
   css: string;
   title: string;
 }
+
+export type TaskCreateRequest = TaskFormPayload & { spaceId: number };

@@ -11,7 +11,8 @@ export class TaskStateService{
 
     //estado principal
 
-    tasks = signal<Task[]>([]);
+     readonly _tasks = signal<Task[]>([]);
+     readonly tasks = this._tasks.asReadonly()
     view = signal<'board'|'list'>('board');
     search = signal('');
 
@@ -31,7 +32,7 @@ export class TaskStateService{
         const filter = this.activateFilter();
         const sortBy = this.sort()
 
-   return this.tasks()
+   return this._tasks()
       .filter(t => filter === 'all' || t.status === filter)
       .filter(t => !q || t.name.toLowerCase().includes(q))
       .sort((a, b) => {
@@ -43,13 +44,28 @@ export class TaskStateService{
 
    count = computed(() => this.visibleTask().length)
    loadTasks(spaceId: number) {
-    this.tasks.set([]);
+    this._tasks.set([]);
   this.api.getAll(spaceId).subscribe({
     next: list => {
       console.log('llegaron:', list);
-      this.tasks.set(list);
+      this._tasks.set(list);
     },
     error: err => console.error('falló getAll:', err)
   });
+}
+add(task:Task):void{
+        this._tasks.update(list => [...list,task]);
+    }
+
+update(task: Task): void {
+  this._tasks.update(list => list.map(t => (t.id === task.id ? task : t)));
+}
+
+patch(id: Task['id'], changes: Partial<Task>): void {
+  this._tasks.update(list => list.map(t => (t.id === id ? { ...t, ...changes } : t)));
+}
+
+setAll(list: Task[]): void {
+  this._tasks.set(list);
 }
 }

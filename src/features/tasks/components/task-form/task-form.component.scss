@@ -27,6 +27,11 @@
 .pill--progress { background: var(--doing);     color: var(--doing-ink); }
 .pill--done     { background: var(--lime-soft); color: var(--lime); }
 
+.pill--low    { background: var(--lime-soft); color: var(--lime); }
+.pill--normal { background: var(--blue-soft, #E3EFFB); color: #2d4a8a; }
+.pill--high   { background: #fbdcdc; color: #9b2c2c; }
+
 .pill.is-selected {
   border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
 }

@@ -6,6 +6,7 @@ import { TasksComponent } from '../features/tasks/list/tasks.component';
 import { Component } from '@angular/core';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 import { authGuard } from './core/guards/auth.guard';
+import { ScheduleComponent } from '../features/schedule/pages/schedule/schedule.component';
 export const routes: Routes = [
 
  {
@@ -20,7 +21,7 @@ export const routes: Routes = [
   { path: 'today', component: TodayComponent, data: { title: 'Hoy' } },
   { path: 'week', component: WeekComponent, data: { title: 'Mi semana' } },
   { path: 'tasks', component: TasksComponent, data: { title: 'Mis tareas' } },
-  { path: 'my-schedule', component: MyScheduleComponent, data: { title: 'Mi horario' } },
+  { path: 'my-schedule', component: ScheduleComponent, data: { title: 'Mi horario' , asideHidden:true} },
 
    ]
 

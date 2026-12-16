@@ -10,12 +10,13 @@ import { SidebarNavComponent } from './components/layout/sidebar/components/side
 import { SidebarCategoriesComponent } from './components/layout/sidebar/components/sidebar-categories/sidebar-categories.component';
 import { SidebarPromoComponent } from './components/layout/sidebar/components/sidebar-promo/sidebar-promo.component';
 import { SidebarFooterComponent } from './components/layout/sidebar/components/sidebar-footer/sidebar-footer.component';
+import { CategoryListComponent } from '../../../features/categories/pages/category-list/category-list.component';
 
 @Component({
   selector: 'app-sidebar',
   standalone: true,
   imports: [RouterLink,RouterLinkActive,NewSpaceDialogComponent,
-    SpaceSelectorComponent,SidebarNavComponent,SidebarCategoriesComponent,SidebarPromoComponent,
+    SpaceSelectorComponent,SidebarNavComponent,CategoryListComponent,SidebarPromoComponent,
     SidebarFooterComponent
   ],
   templateUrl: './sidebar.component.html',
