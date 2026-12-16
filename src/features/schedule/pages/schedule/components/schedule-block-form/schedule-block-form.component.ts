@@ -28,6 +28,7 @@ export class ScheduleBlockFormComponent {
   draftChange = output<SlotDraft>();
   saved = output<void>();
   cancelled = output<void>();
+  showNote = signal(false);
 
   readonly days = DAYS;
     readonly hourH = HOUR_H;
@@ -63,8 +64,10 @@ export class ScheduleBlockFormComponent {
           note: d.note
         }, { emitEvent: false });
         this.serverError.set(null);
+         this.showNote.set(!!d.note);
       });
     });
+   
 
     this.form.valueChanges
       .pipe(takeUntilDestroyed())

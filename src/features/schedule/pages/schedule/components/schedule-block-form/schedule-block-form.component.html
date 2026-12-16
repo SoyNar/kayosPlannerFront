@@ -1,56 +1,109 @@
 <form class="slot-form" [formGroup]="form" (ngSubmit)="submit()">
   <header class="slot-form__head">
-    <div>
-      <p class="modal-eyebrow">Mi horario</p>
-      <h3 class="slot-form__title">Reservar bloque</h3>
+    <div class="slot-form__heading">
+      <span class="slot-form__icon" aria-hidden="true"><i class="bi bi-clock"></i></span>
+      <div>
+        <p class="modal-eyebrow">Mi horario</p>
+        <h3 class="slot-form__title">Reservar bloque</h3>
+      </div>
     </div>
-    <button type="button" class="btn-close" (click)="cancelled.emit()" aria-label="Cerrar"></button>
+    <button type="button" class="btn-close" (click)="cancelled.emit()" aria-label="Cerrar">
+      <i class="bi bi-x-lg"></i>
+    </button>
   </header>
 
-  <input class="field__title" formControlName="title" placeholder="Clase de cálculo" maxlength="100" />
+  <div class="title-field">
+    <input class="field__title" formControlName="title" placeholder="Clase de cálculo" maxlength="100" />
+    <span class="title-counter">{{ form.controls.title.value.length }}/100</span>
+  </div>
 
-  <div class="slot-form__chips">
-    @for (c of categories(); track c.id) {
-      <button type="button" class="chip-select"
-              [class.is-selected]="form.controls.categoryId.value === c.id"
-              [attr.data-color]="c.color"
-              (click)="form.controls.categoryId.setValue(c.id)">
-        <span class="dot"></span>{{ c.name }}
-      </button>
-    } @empty {
-      <p class="field__error">No tienes categorías todavía.</p>
+  <section class="field-group">
+    <span class="field-label">Categoría</span>
+    <div class="slot-form__chips">
+      @for (c of categories(); track c.id) {
+        <button type="button" class="chip-select"
+                [class.is-selected]="form.controls.categoryId.value === c.id"
+                [attr.data-color]="c.color"
+                (click)="form.controls.categoryId.setValue(c.id)">
+          <span class="dot"></span>{{ c.name }}
+          @if (form.controls.categoryId.value === c.id) {
+            <i class="bi bi-check2"></i>
+          }
+        </button>
+      } @empty {
+        <p class="field__error">No tienes categorías todavía.</p>
+      }
+    </div>
+  </section>
+
+  <section class="field-group">
+    <span class="field-label">Cuándo</span>
+    <div class="segmented">
+      <button type="button" [class.is-active]="form.controls.mode.value === 'date'"
+              (click)="form.controls.mode.setValue('date')">Solo este día</button>
+      <button type="button" [class.is-active]="form.controls.mode.value === 'weekday'"
+              (click)="form.controls.mode.setValue('weekday')">Cada semana</button>
+    </div>
+
+    @if (form.controls.mode.value === 'date') {
+      <div class="field-pill">
+        <i class="bi bi-calendar3"></i>
+        <input type="date" formControlName="blockDate" />
+        <i class="bi bi-chevron-down field-pill__chevron"></i>
+      </div>
+    } @else {
+      <div class="field-pill field-pill--static">
+        <i class="bi bi-arrow-repeat"></i>
+        <span>Todos los {{ days[form.controls.weekday.value] }}</span>
+      </div>
     }
-  </div>
+  </section>
 
-  <div class="segmented">
-    <button type="button" [class.is-active]="form.controls.mode.value === 'date'"
-            (click)="form.controls.mode.setValue('date')">Solo este día</button>
-    <button type="button" [class.is-active]="form.controls.mode.value === 'weekday'"
-            (click)="form.controls.mode.setValue('weekday')">Cada semana</button>
-  </div>
+  <section class="field-group">
+    <div class="field-label-row">
+      <span class="field-label">Horario</span>
+      <span class="field-hint">Pasos de 15 min</span>
+    </div>
+    <div class="slot-form__time">
+      <label class="time-col">
+        <span class="time-col__label">Inicio</span>
+        <div class="field-pill">
+          <i class="bi bi-clock"></i>
+          <input type="time" step="900" formControlName="startTime" />
+          <i class="bi bi-chevron-down field-pill__chevron"></i>
+        </div>
+      </label>
+      <label class="time-col">
+        <span class="time-col__label">Fin</span>
+        <div class="field-pill">
+          <i class="bi bi-clock"></i>
+          <input type="time" step="900" formControlName="endTime" />
+          <i class="bi bi-chevron-down field-pill__chevron"></i>
+        </div>
+      </label>
+    </div>
+    @if (timeError()) {
+      <p class="field__error">{{ timeError() }}</p>
+    }
+  </section>
 
-  @if (form.controls.mode.value === 'date') {
-    <input type="date" formControlName="blockDate" />
+  @if (showNote()) {
+    <textarea class="slot-form__note" formControlName="note" rows="2"
+              placeholder="Escribe una nota…"></textarea>
   } @else {
-    <p class="slot-form__hint">Todos los {{ days[form.controls.weekday.value] }}</p>
+    <button type="button" class="link-add" (click)="showNote.set(true)">
+      <i class="bi bi-plus-lg"></i> Añadir nota
+    </button>
   }
 
-  <div class="slot-form__time">
-    <input type="time" step="900" formControlName="startTime" />
-    <input type="time" step="900" formControlName="endTime" />
-  </div>
-
-  @if (timeError()) {
-    <p class="field__error">{{ timeError() }}</p>
-  }
   @if (serverError()) {
-    <div class="alert alert-danger">{{ serverError() }}</div>
+    <div class="alert-danger">{{ serverError() }}</div>
   }
 
   <footer class="slot-form__actions">
-    <button type="button" class="btn btn-link" (click)="cancelled.emit()">Cancelar</button>
-    <button type="submit" class="btn btn-primary" [disabled]="saving()">
+    <button type="submit" class="slot-form__submit" [disabled]="saving()">
       {{ saving() ? 'Reservando…' : 'Reservar' }}
     </button>
+    <button type="button" class="slot-form__cancel" (click)="cancelled.emit()">Cancelar</button>
   </footer>
 </form>

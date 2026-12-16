@@ -223,7 +223,8 @@ $colors: (
 /* ===== Popover del formulario ===== */
 .popover {
   position: fixed;
-  width: 340px;
+  width: 420px;
+    max-width: calc(100vw - 32px);
   z-index: 1000;
   filter: drop-shadow(0 8px 24px rgba(45, 36, 59, .14));
 }
